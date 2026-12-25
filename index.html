@@ -14,6 +14,12 @@
 @font-face { font-family: 'Nunito'; font-style: normal; font-weight: 600 900; font-display: swap; src: url(fonts/nunito-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 @font-face { font-family: 'Nunito'; font-style: normal; font-weight: 600 900; font-display: swap; src: url(fonts/nunito-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Nunito'; font-style: normal; font-weight: 600 900; font-display: swap; src: url(fonts/nunito-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face{font-family:"Alex Brush";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/alexbrush-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Alex Brush";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/alexbrush-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/instrumentserif-latin-ext-i.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/instrumentserif-latin-i.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/instrumentserif-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/instrumentserif-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 </style>
 <style>
 :root{color-scheme:light dark;
@@ -454,6 +460,19 @@ details.tools{margin:26px 0 8px}details.tools>summary{cursor:pointer;font-size:1
 .sbtn{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;justify-content:center;background:#084a70;color:#fff;border:1px solid #2f7ead;border-radius:12px;padding:4px 12px;font:inherit;font-size:15px;font-weight:600;cursor:pointer}.sbtn svg{width:20px;height:20px;fill:currentColor}
 @media (max-width:560px){.sbtn span{display:none}.sbtn{padding:4px 10px}}
 .tourico{font-size:44px;line-height:1}.ovl.tour .box{max-width:500px}
+/* certificate: the approved picture (1176 × 832) with the learner's details placed on top; positions are % of the picture */
+.lc{position:relative;container-type:inline-size;aspect-ratio:1176/832;overflow:hidden;color:#14294a;text-align:center;border-radius:4px;box-shadow:0 4px 20px #0003;background:#f7f6f1;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.lc>*{position:absolute}.lcbg{inset:0;width:100%;height:100%;display:block}
+.lcname{left:8%;right:8%;top:42.6%;height:11.6%;display:flex;align-items:center;justify-content:center;font:400 7cqw/1 "Alex Brush",cursive;white-space:nowrap}
+.lcname.lcyr{font:italic 400 5.4cqw/1 Georgia,"Times New Roman",serif}
+.lcv{top:72.9%;width:19%;transform:translateX(-50%);font:500 1.45cqw/1.4 Inter,sans-serif;white-space:nowrap}.lcdate{left:40%}.lcscore{left:59.7%}.lcid{left:79.4%;width:21%;font-size:1.3cqw}
+.lcsign{left:10%;width:21.5%;top:80.6%;font:400 3.1cqw/1.3 "Alex Brush",cursive}
+.lcsl{left:9%;width:23.5%;top:87.7%;font:500 1.05cqw/1.3 Inter,sans-serif}.lcsl2{left:9%;width:23.5%;top:90.1%;font:400 .9cqw/1.3 Inter,sans-serif;color:#4a5a69}
+.lcmedal{left:45.32%;top:80.05%;width:9.354%;aspect-ratio:1;display:block}
+.lcqr{left:79.08%;top:81.4%;width:5.6%;transform:translateX(-50%)}.lcqr svg,.lcqr .ph{width:100%;height:auto;aspect-ratio:1;display:block}
+.lcvf{left:79.1%;top:89.5%;width:30%;transform:translateX(-50%);font:400 .85cqw/1.3 Inter,sans-serif;color:#4a5a69;overflow-wrap:anywhere}
+.lcnote{left:0;right:0;top:93.3%;font:400 .78cqw/1.3 Inter,sans-serif;color:#5a6875}
+@media print{#print.cert .lc{box-shadow:none;border-radius:0;width:297mm;height:210mm;aspect-ratio:auto}}
 
 .six{grid-template-columns:repeat(6,minmax(0,1fr))}@media(max-width:1000px){.six{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .s3{grid-template-columns:repeat(3,minmax(0,1fr))!important}.soon .top{background:#56666f}.cht{--ch:var(--sea);color:inherit}.kbox{display:block}.nearb{background:var(--warnbg);border-radius:8px;padding:4px 8px;margin-top:4px}
@@ -475,7 +494,7 @@ details.tools{margin:26px 0 8px}details.tools>summary{cursor:pointer;font-size:1
 <footer><div class="wrap" style="padding-block:22px">Мәтіндер мен жаттығулар осы курс үшін жазылған. Аудио компьютер дауысымен жасалған.</div></footer>
 <div class="toast" id="toast" role="status"></div>
 <script>window.NW={ch:{},add(d){this.ch[d.n]=d}};</script>
-<script src="books/en-a1/data/lessons.js?v=6814da1ba6"></script>
+<script src="books/en-a1/data/lessons.js?v=9b5103b898"></script>
 <script>
 {
 /* Generated once by port_engine.py from the Lernbegleiter engine; edit here from now on. */
@@ -664,7 +683,7 @@ let S={v:1,ch:1,mode:'flip',deck:'due',auto:true,box:{},due:{},lapse:{},rev:{n:0
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{S.mt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}try{syncSoon()}catch(e){}};
 const COL=['#0b5c8a'];
-const TAGN={words:'Сөздік қор',be:'to be: am / is / are',pronouns:'he / she / it',articles:'a / an артиклі',questions:'Сұрақтар',neg:'not: isn’t / aren’t',possessive:'my / your / his / her',plurals:'Көпше түр: -s / -es',demonstratives:'this / that / these / those',havegot:'have got / has got',genitive:'’s: Emma’s cat',wordorder:'Сөз тәртібі',spelling:'Әріптеп айту',numbers:'Сандар',reading:'Оқылым',listening:'Тыңдалым',writing:'Жазылым',speaking:'Айтылым',dictation:'Диктант',sounds:'Дыбыстар',other:'Басқа'};
+const TAGN={words:'Сөздік қор',be:'to be: am / is / are',pronouns:'he / she / it',articles:'a / an артиклі',questions:'Сұрақтар',neg:'not: isn’t / aren’t',possessive:'my / your / his / her',plurals:'Көпше түр: -s / -es',demonstratives:'this / that / these / those',havegot:'have got / has got',genitive:'’s: Emma’s cat',presimple:'Present simple: I work, she works',prepositions:'at / on / in',dodoes:'do / does, don’t / doesn’t',frequency:'always / often / never',likeing:'like + -ing',objpron:'me / him / her / them',thereis:'there is / there are',someany:'some / any',place:'in / on / under / next to',can:'can / can’t',imperative:'Бұйрық: Turn left',contin:'Present continuous: I’m working',countable:'Саналатын және саналмайтын',muchmany:'much / many / a lot of',the:'a / an / the',wouldlike:'would like',pastbe:'was / were',past:'Past simple: worked, went',did:'did / didn’t',goingto:'be going to',wantto:'want to',wordorder:'Сөз тәртібі',spelling:'Әріптеп айту',numbers:'Сандар',reading:'Оқылым',listening:'Тыңдалым',writing:'Жазылым',speaking:'Айтылым',dictation:'Диктант',sounds:'Дыбыстар',other:'Басқа'};
 const POS={n:'зат есім',v:'етістік',adj:'сын есім',adv:'үстеу',pron:'есімдік',prep:'предлог',conj:'шылау',num:'сан есім',phr:'тіркес',int:'одағай'};
 const dt=t=>{const d=new Date(t);return `${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`};
 const tr=kk=>kk?`<span class="kk" lang="kk">${esc(kk)}</span>`:'';
@@ -755,7 +774,7 @@ function vStart(el){const all=allV(),c=CH(S.ch),g=greeting(),nx=nextStep(S.ch),p
  <div class="sechead" style="margin-top:30px"><div><h2>Сабақтар</h2></div></div><div class="chgrid">${lessonsHTML()}</div>`)}`;
  wireInst();$$('[data-pl]').forEach(b=>b.onclick=()=>pl[+b.dataset.pl][4]());$$('[data-ch]').forEach(b=>b.onclick=()=>go('words',b.dataset.ch))}
 const lessonsHTML=()=>NW.plan.map((p,i)=>{const n=i+1,m=NW.list.find(x=>x.n===n),pc=m?chPct(n):0;return m?`<button class="cht ${n===S.ch?'on':''}" data-ch="${n}"><div class="top"><span>${n}-сабақ</span><span>${pc}%</span></div><div class="bd"><h3 lang="en">${esc(p[0])}</h3><span class="mute small">${esc(p[1])}</span><div class="bar"><i style="width:${pc}%"></i></div></div></button>`:`<div class="cht soon"><div class="top"><span>${n}-сабақ</span><span>жақында</span></div><div class="bd"><h3 lang="en">${esc(p[0])}</h3><span class="mute small">${esc(p[1])}</span></div></div>`}).join('');
-const SK=[['Сөздер','cards',['words','numbers','spelling']],['Грамматика','grammar',['be','pronouns','articles','questions','wordorder']],['Тыңдалым','listening',['listening','dictation','sounds']],['Оқылым','reading',['reading']],['Жазылым','writing',['writing']],['Айтылым','dialog',['speaking']]];
+const SK=[['Сөздер','cards',['words','numbers','spelling']],['Грамматика','grammar',['be','pronouns','articles','questions','wordorder','havegot','presimple','dodoes','thereis','can','contin','past','goingto']],['Тыңдалым','listening',['listening','dictation','sounds']],['Оқылым','reading',['reading']],['Жазылым','writing',['writing']],['Айтылым','dialog',['speaking']]];
 function skillsHTML(){return `<div class="skills six">${SK.map(([n,r,ts])=>{const h=ts.flatMap(t=>(S.tags[t]&&S.tags[t].h)||[]);let a=h.length?h.reduce((x,y)=>x+y,0)/h.length:null;if(r==='writing'){const w=Object.values(S.wr||{});a=w.length?w.reduce((x,y)=>x+y,0)/w.length:null}return `<a class="sk" href="#${r}" style="text-decoration:none;color:inherit"><span class="small mute">${n}</span><b>${a==null?'–':Math.round(a*100)+'%'}</b><div class="bar"><i style="width:${a==null?0:Math.round(a*100)}%;background:${a<.6?'var(--red)':a<.8?'var(--sun)':'var(--ok)'}"></i></div><span class="tr mute">${a==null?'Әлі басталмады':a<.6?'Қайтала':a<.8?'Жақсы':'Өте жақсы'}</span></a>`}).join('')}</div>`}
 const HERO=`<svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="640" height="400" fill="#8fd0ef"/><circle cx="500" cy="92" r="44" fill="#ffc531"/><path d="M0 250 90 150 150 205 250 80 340 190 410 120 520 230 640 140V400H0z" fill="#5b8fb5"/><path d="m250 80-46 56 24-6 22 18 20-20 28 14zM410 120l-30 40 20-6 14 12 16-12 18 8zM90 150l-30 33 18-3 14 10 24-16z" fill="#fff"/><path d="M0 290q160-60 320-20t320-10v140H0z" fill="#7dbb6b"/><path d="M0 330q180-40 340-10t300-20v100H0z" fill="#5fa552"/><g transform="translate(120 236)"><path d="M0 60Q70-10 140 60z" fill="#fff"/><path d="M4 60h132v48H4z" fill="#f4ead2"/><path d="M4 60h132v12H4z" fill="#d9483b"/><path d="M14 66h10m10 0h10m10 0h10m10 0h10m10 0h10m10 0h10" stroke="#ffc531" stroke-width="4"/><path d="M56 74h28v34H56z" fill="#0b5c8a"/><circle cx="70" cy="22" r="8" fill="#d9483b"/></g><g fill="#2f6b3a"><path d="m420 330 18-60 18 60zM460 338l16-50 16 50zM548 322l18-64 18 64z"/></g></svg>`;
 
@@ -1125,9 +1144,15 @@ function certReqs(){const L=NW.list,done=L.filter(m=>chPct(m.n)>=100).length,ex=
 const verifyURL=c=>new URL('verify.html?id='+encodeURIComponent(c.id),location.href.split('#')[0].split('?')[0]).href;
 const loadQR=()=>window.qrcode?Promise.resolve():new Promise(r=>{const x=document.createElement('script');x.src='vendor/qrcode.js';x.onload=x.onerror=()=>r();document.head.append(x)});
 function qrSVG(t){try{const q=qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true,alt:'Сертификатты тексеретін QR код'})}catch(e){return '<div class="ph"></div>'}}
-function certDoc(c){return `<div class="czw"><div class="cz lz"><div class="czin"><div class="czh"><img class="czi" src="icons/icon-192.png" alt=""><span class="czk">Lingora</span></div><div class="czt0">CERTIFICATE · СЕРТИФИКАТ</div><div class="czt">This certifies that · Осы сертификат</div><div class="czn" lang="en">${esc(c.name)}</div><div class="czline"><i></i></div><div class="czb"><span class="czt">has completed · аяқтағанын растайды</span> English A1 · Lessons 1–${c.lessons}</div>
- <div class="czrow"><div class="czst l"><b>${c.avg}%</b><span>exercises · жаттығулар</span></div><div class="lzseal lv-${c.level}"><b>A1</b><span>${esc(c.level)}</span><small>${esc(CLK[c.level]||'')}</small></div><div class="czst r"><b>${esc(c.date)}</b><span>date · күні</span></div></div>
- <div class="czbot"><div class="czid" lang="en">ID ${esc(c.id)}</div><div class="czf">Lingora қолданбасында оқығанын растайды. Ресми тіл сертификаты емес (CEFR, IELTS).</div></div></div><div class="czq">${window.qrcode?qrSVG(verifyURL(c)):'<div class="ph"></div>'}<span>Тексеру · Verify</span></div></div></div>`}
+// Certificate: the approved design (img/cert-a1.jpg, learner details erased) with the real details on top. Medal colour by score: silver < 80 %, gold 80–94 % (the picture's own), navy ≥ 95 %.
+const MEDAL={Completed:'img/medal-silver.png',Excellence:'img/medal-navy.png'};
+function certDoc(c){const v=verifyURL(c),vs=v.replace(/^https?:\/\//,''),cyr=/[\u0400-\u04FF]/.test(c.name);return `<div class="czw"><div class="lc"><img class="lcbg" src="img/cert-a1.jpg" alt="">
+ <div class="lcname${cyr?' lcyr':''}" lang="${cyr?'kk':'en'}">${esc(c.name)}</div>
+ <div class="lcv lcdate">${esc(c.date)}</div><div class="lcv lcscore">${c.avg}%</div><div class="lcv lcid">ID ${esc(c.id)}</div>
+ <div class="lcsign">Lingora</div><div class="lcsl">Lingora · English A1, Lessons 1–${c.lessons}</div><div class="lcsl2">Issued in the Lingora app</div>
+ ${MEDAL[c.level]?`<img class="lcmedal" src="${MEDAL[c.level]}" alt="${esc(c.level)} medal">`:`<span class="lcmedal" role="img" aria-label="${esc(c.level)} medal"></span>`}
+ <div class="lcqr">${window.qrcode?qrSVG(v):'<div class="ph"></div>'}</div><div class="lcvf">Verify online: ${esc(vs)}</div>
+ <div class="lcnote">Lingora қолданбасында оқығанын растайды. Ресми тіл сертификаты емес (CEFR, IELTS).</div></div></div>`}
 function vCert(el){const c=certReqs(),n=c.R.filter(r=>r[3]).length,has=S.cert&&S.cert.book===B.id?S.cert:null;
  el.innerHTML=band(head('Сертификат','Барлық сабақты аяқтап, сертификат ал. Оның QR коды арқылы кез келген адам тексере алады.')+`<div class="card" style="margin-bottom:22px"><h3>Қалай алуға болады?</h3><div class="bar" style="margin:10px 0 4px"><i style="width:${Math.round(n/c.R.length*100)}%"></i></div><p class="small mute">${n} / ${c.R.length} шарт орындалды</p>
  <ul class="checks">${c.R.map(r=>`<li class="${r[3]?'done':''}"><b>${r[0]}</b> · <span class="small">${esc(r[1])}</span><div class="small mute">${esc(r[2])}</div>${r[3]?'':`<a class="btn" href="#${r[4]}" style="margin-top:6px">Орындау ›</a>`}</li>`).join('')}</ul>
