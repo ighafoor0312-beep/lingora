@@ -460,19 +460,6 @@ details.tools{margin:26px 0 8px}details.tools>summary{cursor:pointer;font-size:1
 .sbtn{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;justify-content:center;background:#084a70;color:#fff;border:1px solid #2f7ead;border-radius:12px;padding:4px 12px;font:inherit;font-size:15px;font-weight:600;cursor:pointer}.sbtn svg{width:20px;height:20px;fill:currentColor}
 @media (max-width:560px){.sbtn span{display:none}.sbtn{padding:4px 10px}}
 .tourico{font-size:44px;line-height:1}.ovl.tour .box{max-width:500px}
-/* certificate: the approved picture (1176 × 832) with the learner's details placed on top; positions are % of the picture */
-.lc{position:relative;container-type:inline-size;aspect-ratio:1176/832;overflow:hidden;color:#14294a;text-align:center;border-radius:4px;box-shadow:0 4px 20px #0003;background:#f7f6f1;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.lc>*{position:absolute}.lcbg{inset:0;width:100%;height:100%;display:block}
-.lcname{left:8%;right:8%;top:42.6%;height:11.6%;display:flex;align-items:center;justify-content:center;font:400 7cqw/1 "Alex Brush",cursive;white-space:nowrap}
-.lcname.lcyr{font:italic 400 5.4cqw/1 Georgia,"Times New Roman",serif}
-.lcv{top:72.9%;width:19%;transform:translateX(-50%);font:500 1.45cqw/1.4 Inter,sans-serif;white-space:nowrap}.lcdate{left:40%}.lcscore{left:59.7%}.lcid{left:79.4%;width:21%;font-size:1.3cqw}
-.lcsign{left:10%;width:21.5%;top:80.6%;font:400 3.1cqw/1.3 "Alex Brush",cursive}
-.lcsl{left:9%;width:23.5%;top:87.7%;font:500 1.05cqw/1.3 Inter,sans-serif}.lcsl2{left:9%;width:23.5%;top:90.1%;font:400 .9cqw/1.3 Inter,sans-serif;color:#4a5a69}
-.lcmedal{left:45.32%;top:80.05%;width:9.354%;aspect-ratio:1;display:block}
-.lcqr{left:79.08%;top:81.4%;width:5.6%;transform:translateX(-50%)}.lcqr svg,.lcqr .ph{width:100%;height:auto;aspect-ratio:1;display:block}
-.lcvf{left:79.1%;top:89.5%;width:30%;transform:translateX(-50%);font:400 .85cqw/1.3 Inter,sans-serif;color:#4a5a69;overflow-wrap:anywhere}
-.lcnote{left:0;right:0;top:93.3%;font:400 .78cqw/1.3 Inter,sans-serif;color:#5a6875}
-@media print{#print.cert .lc{box-shadow:none;border-radius:0;width:297mm;height:210mm;aspect-ratio:auto}}
 
 .six{grid-template-columns:repeat(6,minmax(0,1fr))}@media(max-width:1000px){.six{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .s3{grid-template-columns:repeat(3,minmax(0,1fr))!important}.soon .top{background:#56666f}.cht{--ch:var(--sea);color:inherit}.kbox{display:block}.nearb{background:var(--warnbg);border-radius:8px;padding:4px 8px;margin-top:4px}
@@ -675,6 +662,37 @@ function diff(a,b){const n=a.length,m=b.length;const d=Array.from({length:n+1},(
  return a===b?'<b style="color:var(--ok)">Керемет!</b>':o+'<div class="mute small">қызыл = артық · жасыл = жетіспейді</div>'}
 
 
+// Certificate drawing, shared: build.py puts it into the app page and copies it to cert.js for verify.html.
+// The approved design (img/cert-a1.jpg, sample details erased) with the real details on top.
+// Medal colour by score: silver < 80 %, gold 80–94 % (the picture's own), navy ≥ 95 %.
+const LGCERT=(()=>{const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),MEDAL={Completed:'img/medal-silver.png',Excellence:'img/medal-navy.png'};
+const CSS=`/* certificate: the approved picture (1176 × 832) with the learner's details placed on top; positions are % of the picture */
+.lc{position:relative;container-type:inline-size;aspect-ratio:1176/832;overflow:hidden;color:#14294a;text-align:center;border-radius:4px;box-shadow:0 4px 20px #0003;background:#f7f6f1;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.lc>*{position:absolute}.lcbg{inset:0;width:100%;height:100%;display:block}
+.lcname{left:8%;right:8%;top:42.6%;height:11.6%;display:flex;align-items:center;justify-content:center;font:400 7cqw/1 "Alex Brush",cursive;white-space:nowrap}
+.lcname.lcyr{font:italic 400 5.4cqw/1 Georgia,"Times New Roman",serif}
+.lcv{top:72.9%;width:19%;transform:translateX(-50%);font:500 1.45cqw/1.4 Inter,sans-serif;white-space:nowrap}.lcdate{left:40%}.lcscore{left:59.7%}.lcid{left:79.4%;width:21%;font-size:1.3cqw}
+.lcsign{left:10%;width:21.5%;top:80.6%;font:400 3.1cqw/1.3 "Alex Brush",cursive}
+.lcsl{left:9%;width:23.5%;top:87.7%;font:500 1.05cqw/1.3 Inter,sans-serif}.lcsl2{left:9%;width:23.5%;top:90.1%;font:400 .9cqw/1.3 Inter,sans-serif;color:#4a5a69}
+.lcmedal{left:45.32%;top:80.05%;width:9.354%;aspect-ratio:1;display:block}
+.lcqr{left:79.08%;top:81.4%;width:5.6%;transform:translateX(-50%)}.lcqr svg,.lcqr .ph{width:100%;height:auto;aspect-ratio:1;display:block}
+.lcvf{left:79.1%;top:89.5%;width:30%;transform:translateX(-50%);font:400 .85cqw/1.3 Inter,sans-serif;color:#4a5a69;overflow-wrap:anywhere}
+.lcnote{left:0;right:0;top:93.3%;font:400 .78cqw/1.3 Inter,sans-serif;color:#5a6875}
+@media print{#print.cert .lc{box-shadow:none;border-radius:0;width:297mm;height:210mm;aspect-ratio:auto}}
+.czw{container-type:inline-size;width:100%;max-width:760px;margin:12px auto}
+.lcrev{left:0;right:0;top:38%;font:700 7cqw/1 Inter,sans-serif;letter-spacing:.6cqw;color:#c0392b55;transform:rotate(-14deg);pointer-events:none}
+`;let added=false;
+function doc(c,v,qr){if(!added&&document.head){const s=document.createElement('style');s.textContent=CSS;document.head.append(s);added=true}
+ const vs=String(v).replace(/^https?:\/\//,''),cyr=/[\u0400-\u04FF]/.test(c.name);
+ return `<div class="czw"><div class="lc"><img class="lcbg" src="img/cert-a1.jpg" alt="">
+ <div class="lcname${cyr?' lcyr':''}" lang="${cyr?'kk':'en'}">${E(c.name)}</div>
+ <div class="lcv lcdate">${E(c.date)}</div><div class="lcv lcscore">${E(c.avg)}%</div><div class="lcv lcid">ID ${E(c.id)}</div>
+ <div class="lcsign">Lingora</div><div class="lcsl">Lingora · English A1, Lessons 1–${E(c.lessons)}</div><div class="lcsl2">Issued in the Lingora app</div>
+ ${MEDAL[c.level]?`<img class="lcmedal" src="${MEDAL[c.level]}" alt="${E(c.level)} medal">`:`<span class="lcmedal" role="img" aria-label="${E(c.level)} medal"></span>`}
+ <div class="lcqr">${qr||'<div class="ph"></div>'}</div><div class="lcvf">Verify online: ${E(vs)}</div>
+ <div class="lcnote">Lingora қолданбасында оқығанын растайды. Ресми тіл сертификаты емес (CEFR, IELTS).</div>
+ ${c.status==='revoked'?'<div class="lcrev" lang="en">REVOKED</div>':''}</div></div>`}
+return{doc}})();
 /* English for Kazakh speakers: views and Kazakh interface. engine.js (exercise engine, audio, review) is loaded before this in the same scope. */
 
 /* ---------- state ---------- */
@@ -1144,15 +1162,7 @@ function certReqs(){const L=NW.list,done=L.filter(m=>chPct(m.n)>=100).length,ex=
 const verifyURL=c=>new URL('verify.html?id='+encodeURIComponent(c.id),location.href.split('#')[0].split('?')[0]).href;
 const loadQR=()=>window.qrcode?Promise.resolve():new Promise(r=>{const x=document.createElement('script');x.src='vendor/qrcode.js';x.onload=x.onerror=()=>r();document.head.append(x)});
 function qrSVG(t){try{const q=qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true,alt:'Сертификатты тексеретін QR код'})}catch(e){return '<div class="ph"></div>'}}
-// Certificate: the approved design (img/cert-a1.jpg, learner details erased) with the real details on top. Medal colour by score: silver < 80 %, gold 80–94 % (the picture's own), navy ≥ 95 %.
-const MEDAL={Completed:'img/medal-silver.png',Excellence:'img/medal-navy.png'};
-function certDoc(c){const v=verifyURL(c),vs=v.replace(/^https?:\/\//,''),cyr=/[\u0400-\u04FF]/.test(c.name);return `<div class="czw"><div class="lc"><img class="lcbg" src="img/cert-a1.jpg" alt="">
- <div class="lcname${cyr?' lcyr':''}" lang="${cyr?'kk':'en'}">${esc(c.name)}</div>
- <div class="lcv lcdate">${esc(c.date)}</div><div class="lcv lcscore">${c.avg}%</div><div class="lcv lcid">ID ${esc(c.id)}</div>
- <div class="lcsign">Lingora</div><div class="lcsl">Lingora · English A1, Lessons 1–${c.lessons}</div><div class="lcsl2">Issued in the Lingora app</div>
- ${MEDAL[c.level]?`<img class="lcmedal" src="${MEDAL[c.level]}" alt="${esc(c.level)} medal">`:`<span class="lcmedal" role="img" aria-label="${esc(c.level)} medal"></span>`}
- <div class="lcqr">${window.qrcode?qrSVG(v):'<div class="ph"></div>'}</div><div class="lcvf">Verify online: ${esc(vs)}</div>
- <div class="lcnote">Lingora қолданбасында оқығанын растайды. Ресми тіл сертификаты емес (CEFR, IELTS).</div></div></div>`}
+function certDoc(c){const v=verifyURL(c);return LGCERT.doc(c,v,window.qrcode?qrSVG(v):'')}
 function vCert(el){const c=certReqs(),n=c.R.filter(r=>r[3]).length,has=S.cert&&S.cert.book===B.id?S.cert:null;
  el.innerHTML=band(head('Сертификат','Барлық сабақты аяқтап, сертификат ал. Оның QR коды арқылы кез келген адам тексере алады.')+`<div class="card" style="margin-bottom:22px"><h3>Қалай алуға болады?</h3><div class="bar" style="margin:10px 0 4px"><i style="width:${Math.round(n/c.R.length*100)}%"></i></div><p class="small mute">${n} / ${c.R.length} шарт орындалды</p>
  <ul class="checks">${c.R.map(r=>`<li class="${r[3]?'done':''}"><b>${r[0]}</b> · <span class="small">${esc(r[1])}</span><div class="small mute">${esc(r[2])}</div>${r[3]?'':`<a class="btn" href="#${r[4]}" style="margin-top:6px">Орындау ›</a>`}</li>`).join('')}</ul>
