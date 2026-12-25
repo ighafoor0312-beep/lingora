@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="kk"><head><title>Lingora · Әкімші</title><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<link rel="icon" href="icons/icon-192.png"><link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1a22);--ink:light-dark(#11232c,#e6f0f3);--mute:light-dark(#53666f,#9db2bb);--line:light-dark(#dfe6e8,#24404c);--card:light-dark(#fff,#11252f);--sand:light-dark(#f6efe0,#16262e);--hi:light-dark(#0b5c8a,#8fcbee);--ok:light-dark(#0c6b45,#6fdcab);--okbg:light-dark(#e2f6ec,#0f3426);--bad:light-dark(#b0241d,#ff9d96);--badbg:light-dark(#fde8e6,#3a1714);--sun:#ffc531;--sea:#0b5c8a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+header{background:var(--sea);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:10px}header b{font:800 20px Nunito,sans-serif}header img{width:32px;height:32px;border-radius:8px}
+main{max-width:1100px;margin:0 auto;padding:24px 18px 60px}h1{font:800 32px/1.15 Nunito,sans-serif;margin:8px 0 6px}h2{font:800 22px Nunito,sans-serif;margin:26px 0 10px}h3{margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}.mute{color:var(--mute)}.small{font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}input,select,textarea{font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}
+.btn{font:700 15px Inter,sans-serif;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 16px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.pri{background:var(--sun);border-color:var(--sun);color:#10232b}.btn.sea{background:var(--sea);border-color:var(--sea);color:#fff}.btn:disabled{opacity:.6}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;background:var(--sand)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12.5px;color:var(--mute);font-weight:700}
+.scroll{overflow-x:auto}.big{font:800 34px/1.2 Nunito,sans-serif;color:var(--hi);letter-spacing:2px}
+.status{border-radius:18px;padding:22px;margin:16px 0}.status.v{background:var(--okbg)}.status.r{background:var(--badbg)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+</style>
+<script>const API=(()=>{try{return localStorage.getItem('lingora-api')||''}catch(e){return ''}})()||'https://lingora.ighafoor0312.workers.dev';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(p,o={}){const r=await fetch(API+p,{method:o.method||(o.body?'POST':'GET'),headers:{'Content-Type':'application/json',...(o.key?{Authorization:'Bearer '+o.key}:{})},body:o.body?JSON.stringify(o.body):undefined,cache:'no-store'});const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.error||'HTTP '+r.status);e.status=r.status;throw e}return j}
+const LV={Completed:'Аяқтады · Completed',Achievement:'Жақсы нәтиже · Achievement',Excellence:'Үздік нәтиже · Excellence'};</script>
+</head><body><header><img src="icons/icon-192.png" alt=""><b>Lingora · Әкімші</b></header><main>
+<h1>Сертификаттар</h1><p class="mute">Әкімші кілті тек осы бетте, осы терезе ашық тұрғанда сақталады.</p>
+<div class="card row"><input type="password" id="k" placeholder="Әкімші кілті" aria-label="Әкімші кілті" autocomplete="current-password" style="flex:1 1 260px"></div>
+<form class="card" id="ifm"><h3>Сертификатты қолмен беру</h3><p class="small mute">Прогресс тексерілмейді: сертификатта «Lingora әкімшісі берді» деп жазылады.</p><div class="row"><input id="nm" placeholder="Name Surname" aria-label="Аты" lang="en" maxlength="60" style="flex:1 1 240px"><select id="lv" aria-label="Деңгей"><option>Completed</option><option selected>Achievement</option><option>Excellence</option></select><button class="btn pri">Беру</button></div><div id="io" aria-live="polite"></div></form>
+<form class="card" id="rfm"><h3>Сертификатты тексеру немесе кері қайтару</h3><div class="row"><input id="rid" placeholder="LG-A1-20270115-ABC234" aria-label="ID" lang="en" style="flex:1 1 280px;text-transform:uppercase"><button class="btn" type="button" id="look">Тексеру</button><button class="btn" id="rv">Кері қайтару</button></div><div id="ro" aria-live="polite"></div></form>
+</main><script>
+try{$('#k').value=sessionStorage.getItem('lg-admin')||''}catch(e){}$('#k').oninput=()=>{try{sessionStorage.setItem('lg-admin',$('#k').value.trim())}catch(e){}};
+const key=()=>$('#k').value.trim(),show=(el,c)=>{el.innerHTML=`<p><b lang="en">${esc(c.name)}</b> · ${esc(LV[c.level]||c.level)} · ${esc(c.date)} · <span class="${c.status==='valid'?'ok':'bad'}">${esc(c.status)}</span><br><a href="verify.html?id=${encodeURIComponent(c.id)}" target="_blank" rel="noopener" lang="en">${esc(c.id)}</a></p>`},bad=(el,e)=>{el.innerHTML=`<p class="bad">${esc(e.status===401?'Кілт дұрыс емес.':e.status===404?'Табылмады.':e.message)}</p>`};
+$('#ifm').onsubmit=async e=>{e.preventDefault();try{show($('#io'),await api('/admin/issue',{key:key(),body:{name:$('#nm').value,book:'en-a1',level:$('#lv').value}}))}catch(x){bad($('#io'),x)}};
+$('#look').onclick=async()=>{try{show($('#ro'),await api('/c/'+encodeURIComponent($('#rid').value.trim().toUpperCase())))}catch(x){bad($('#ro'),x)}};
+let sure=0;$('#rfm').onsubmit=async e=>{e.preventDefault();if(!sure){sure=1;$('#rv').textContent='Иә, кері қайтар';setTimeout(()=>{sure=0;$('#rv').textContent='Кері қайтару'},8000);return}sure=0;$('#rv').textContent='Кері қайтару';try{show($('#ro'),await api('/revoke/'+encodeURIComponent($('#rid').value.trim().toUpperCase()),{key:key(),body:{}}))}catch(x){bad($('#ro'),x)}};
+</script></body></html>
