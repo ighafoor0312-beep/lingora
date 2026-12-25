@@ -19,13 +19,13 @@ const CSS=`/* certificate: the approved picture (1176 × 832) with the learner's
 .lcrev{left:0;right:0;top:38%;font:700 7cqw/1 Inter,sans-serif;letter-spacing:.6cqw;color:#c0392b55;transform:rotate(-14deg);pointer-events:none}
 `;let added=false;
 function doc(c,v,qr){if(!added&&document.head){const s=document.createElement('style');s.textContent=CSS;document.head.append(s);added=true}
- const vs=String(v).replace(/^https?:\/\//,''),cyr=/[\u0400-\u04FF]/.test(c.name);
+ const cyr=/[\u0400-\u04FF]/.test(c.name);
  return `<div class="czw"><div class="lc"><img class="lcbg" src="img/cert-a1.jpg" alt="">
  <div class="lcname${cyr?' lcyr':''}" lang="${cyr?'kk':'en'}">${E(c.name)}</div>
  <div class="lcv lcdate">${E(c.date)}</div><div class="lcv lcscore">${E(c.avg)}%</div><div class="lcv lcid">ID ${E(c.id)}</div>
  <div class="lcsign">Lingora</div><div class="lcsl">Lingora · English A1, Lessons 1–${E(c.lessons)}</div><div class="lcsl2">Issued in the Lingora app</div>
  ${MEDAL[c.level]?`<img class="lcmedal" src="${MEDAL[c.level]}" alt="${E(c.level)} medal">`:`<span class="lcmedal" role="img" aria-label="${E(c.level)} medal"></span>`}
- <div class="lcqr">${qr||'<div class="ph"></div>'}</div><div class="lcvf">Verify online: ${E(vs)}</div>
+ <div class="lcqr">${qr||'<div class="ph"></div>'}</div><div class="lcvf" lang="en">Scan to verify</div>
  <div class="lcnote">Lingora қолданбасында оқығанын растайды. Ресми тіл сертификаты емес (CEFR, IELTS).</div>
  ${c.status==='revoked'?'<div class="lcrev" lang="en">REVOKED</div>':''}</div></div>`}
 return{doc}})();
