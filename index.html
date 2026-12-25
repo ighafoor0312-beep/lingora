@@ -481,7 +481,7 @@ details.tools{margin:26px 0 8px}details.tools>summary{cursor:pointer;font-size:1
 <footer><div class="wrap" style="padding-block:22px">Мәтіндер мен жаттығулар осы курс үшін жазылған. Аудио компьютер дауысымен жасалған.</div></footer>
 <div class="toast" id="toast" role="status"></div>
 <script>window.NW={ch:{},add(d){this.ch[d.n]=d}};</script>
-<script src="books/en-a1/data/lessons.js?v=9b5103b898"></script>
+<script src="books/en-a1/data/lessons.js?v=88173d4afe"></script>
 <script>
 {
 /* Generated once by port_engine.py from the Lernbegleiter engine; edit here from now on. */
@@ -672,10 +672,10 @@ const CSS=`/* certificate: the approved picture (1176 × 832) with the learner's
 .lcname{left:8%;right:8%;top:42.6%;height:11.6%;display:flex;align-items:center;justify-content:center;font:400 7cqw/1 "Alex Brush",cursive;white-space:nowrap}
 .lcname.lcyr{font:italic 400 5.4cqw/1 Georgia,"Times New Roman",serif}
 .lcv{top:72.9%;width:19%;transform:translateX(-50%);font:500 1.45cqw/1.4 Inter,sans-serif;white-space:nowrap}.lcdate{left:40%}.lcscore{left:59.7%}.lcid{left:79.4%;width:21%;font-size:1.3cqw}
-.lcsign{left:10%;width:21.5%;top:80.6%;font:400 3.1cqw/1.3 "Alex Brush",cursive}
+.lcsign{left:11.75%;width:18%;top:78.4%;display:block}
 .lcsl{left:9%;width:23.5%;top:87.7%;font:500 1.05cqw/1.3 Inter,sans-serif}.lcsl2{left:9%;width:23.5%;top:90.1%;font:400 .9cqw/1.3 Inter,sans-serif;color:#4a5a69}
 .lcmedal{left:45.32%;top:80.05%;width:9.354%;aspect-ratio:1;display:block}
-.lcqr{left:79.08%;top:81.4%;width:5.6%;transform:translateX(-50%)}.lcqr svg,.lcqr .ph{width:100%;height:auto;aspect-ratio:1;display:block}
+.lcqr{left:79%;top:79.9%;width:5.3%;transform:translateX(-50%)}.lcqr svg,.lcqr .ph{width:100%;height:auto;aspect-ratio:1;display:block}
 .lcvf{left:79.1%;top:89.5%;width:30%;transform:translateX(-50%);font:400 .85cqw/1.3 Inter,sans-serif;color:#4a5a69;overflow-wrap:anywhere}
 .lcnote{left:0;right:0;top:93.3%;font:400 .78cqw/1.3 Inter,sans-serif;color:#5a6875}
 @media print{#print.cert .lc{box-shadow:none;border-radius:0;width:297mm;height:210mm;aspect-ratio:auto}}
@@ -687,10 +687,10 @@ function doc(c,v,qr){if(!added&&document.head){const s=document.createElement('s
  return `<div class="czw"><div class="lc"><img class="lcbg" src="img/cert-a1.jpg" alt="">
  <div class="lcname${cyr?' lcyr':''}" lang="${cyr?'kk':'en'}">${E(c.name)}</div>
  <div class="lcv lcdate">${E(c.date)}</div><div class="lcv lcscore">${E(c.avg)}%</div><div class="lcv lcid">ID ${E(c.id)}</div>
- <div class="lcsign">Lingora</div><div class="lcsl">Lingora · English A1, Lessons 1–${E(c.lessons)}</div><div class="lcsl2">Issued in the Lingora app</div>
+ <img class="lcsign" src="img/signature.png" alt="Signature"><div class="lcsl">TilBridge · English A1, Lessons 1–${E(c.lessons)}</div><div class="lcsl2">Issued in the TilBridge app</div>
  ${MEDAL[c.level]?`<img class="lcmedal" src="${MEDAL[c.level]}" alt="${E(c.level)} medal">`:`<span class="lcmedal" role="img" aria-label="${E(c.level)} medal"></span>`}
- <div class="lcqr">${qr||'<div class="ph"></div>'}</div><div class="lcvf" lang="en">Scan to verify</div>
- <div class="lcnote">Lingora қолданбасында оқығанын растайды. Ресми тіл сертификаты емес (CEFR, IELTS).</div>
+ <div class="lcqr">${qr||'<div class="ph"></div>'}</div>
+ <div class="lcnote">TilBridge қолданбасында оқығанын растайды. Ресми тіл сертификаты емес (CEFR, IELTS).</div>
  ${c.status==='revoked'?'<div class="lcrev" lang="en">REVOKED</div>':''}</div></div>`}
 return{doc}})();
 /* English for Kazakh speakers: views and Kazakh interface. engine.js (exercise engine, audio, review) is loaded before this in the same scope. */
