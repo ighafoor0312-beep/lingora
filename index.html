@@ -1037,6 +1037,9 @@ const lsGet=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}ca
 
 /* AI tutor: the conversation stays on this device and is sent with each question; the server keeps nothing */
 let tMode='ask',tBusy=false,TREM=null,TUT=lsGet('lg-tutor',null)||{ask:[],chat:[],write:[]};const tSave=()=>lsSet('lg-tutor',TUT);
+/* what the tutor gets to know: this lesson's grammar and words, the grammar met before, and the learner's weakest topics */
+function tutorCtx(c){const pl=t=>String(t||'').replace(/\*/g,''),weak=Object.keys(S.tags).filter(t=>S.tags[t].n>=4&&acc(t)<.7).sort((a,b)=>acc(a)-acc(b)).slice(0,3).map(t=>({name:TAGN[t]||t,pct:Math.round(acc(t)*100)}));
+ return{n:c.n,title:c.title,topics:c.grammar.map(g=>g.title),grammar:c.grammar.map(g=>({title:g.title,kk:pl(g.kk),tip:pl(g.tip)})),words:c.vocab.map(v=>`${v.w} – ${pl(v.kk)}`),earlier:NW.list.filter(m=>m.n<c.n).flatMap(m=>CH(m.n).grammar.map(g=>g.title)),weak}}
 const TMODES=[['ask','Сұрақ қою'],['chat','Әңгімелесу'],['write','Мәтінімді тексер']];
 const TSUG={ask:['am, is, are қашан қолданылады?','a мен an айырмашылығы қандай?','«have got» деген не?','th дыбысын қалай айтамын?'],chat:['Hello! How are you?','Can we talk about my family?','I want to talk about school.'],write:[]};
 function md(t){const L=esc(t).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').split('\n');let o='',ul=false;for(let l of L){if(/^\s*(-{3,}|\*{3,})\s*$/.test(l))continue;const hd=l.match(/^\s*#{1,6}\s+(.*)/);if(hd)l=`<b>${hd[1]}</b>`;const m=l.match(/^\s*(?:[-*•]|\d+\.)\s+(.*)/);if(m){if(!ul){o+='<ul>';ul=true}o+=`<li>${m[1]}</li>`}else{if(ul){o+='</ul>';ul=false}if(l.trim())o+=`<p>${l}</p>`}}return o+(ul?'</ul>':'')}
@@ -1055,7 +1058,7 @@ function vTutor(el){const SR=window.SpeechRecognition||window.webkitSpeechRecogn
   $$('[data-cp]',log).forEach(b=>b.onclick=()=>navigator.clipboard.writeText(TUT[tMode][+b.dataset.cp].text).then(()=>toast('Көшірілді'),()=>toast('Көшіру мүмкін емес')))};
  const post=async()=>{const mode=tMode,h=TUT[mode],msgs=[];h.filter(m=>!m.err).slice(-20).forEach(m=>{const l=msgs[msgs.length-1];if(l&&l.role===m.role)l.text+='\n'+m.text;else msgs.push({role:m.role,text:m.text})});while(msgs.length&&msgs[0].role!=='user')msgs.shift();
   tBusy=true;draw();const c=CH(S.ch);
-  try{const j=await api('/chat',{body:{dev:devId(),mode,chapter:{n:c.n,title:c.title,topics:c.grammar.map(g=>g.title)},messages:msgs}});h.push({role:'model',text:j.text});TREM=j.remaining;act('tutor');save();if(S.ttts)tts(j.text.split('✏️')[0].replace(/[*#]/g,''))}
+  try{const j=await api('/chat',{body:{dev:devId(),mode,chapter:tutorCtx(c),messages:msgs}});h.push({role:'model',text:j.text});TREM=j.remaining;act('tutor');save();if(S.ttts)tts(j.text.split('✏️')[0].replace(/[*#]/g,''))}
   catch(e){h.push({role:'model',err:1,text:e.status===429?'Бүгінгі сұрақтар бітті. Ертең қайта кел!':netErr(e)});if(e.j&&e.j.remaining!=null)TREM=e.j.remaining}
   tBusy=false;tSave();if(tMode===mode&&$('#tlog')){draw();const r=$('#trem');if(r&&TREM!=null)r.textContent=`Бүгін тағы ${TREM} сұрақ қоюға болады.`}};
  const send=t=>{t=(t||'').trim();if(!t||tBusy)return;const h=TUT[tMode];if(h.length&&h[h.length-1].err)h.pop();h.push({role:'user',text:t.slice(0,tMode==='write'?4000:1500)});if(h.length>40)h.splice(0,h.length-40);$('#tin').value='';tSave();post()};
