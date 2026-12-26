@@ -31,10 +31,10 @@ async function check(id){const o=$('#out');id=id.trim().toUpperCase();if(!id)ret
  try{const c=await api('/c/'+encodeURIComponent(id));const v=c.status==='valid';
   o.innerHTML=`<div class="status ${v?'v':'r'}"><h2 style="margin-top:0" class="${v?'ok':'bad'}">${v?'✓ Жарамды · Valid':'✗ Кері қайтарылған · Revoked'}</h2><p style="font:italic 30px/1.2 Georgia,serif;margin:6px 0" lang="en">${esc(c.name)}</p>
   <table><tr><th>Курс · Course</th><td lang="en">English A1 · Lessons 1–${esc(c.lessons)}</td></tr><tr><th>Деңгей · Level</th><td>${esc(LV[c.level]||c.level)}</td></tr><tr><th>Жаттығулар · Exercises</th><td>${esc(c.avg)}%</td></tr><tr><th>Күні · Date</th><td>${esc(c.date)}</td></tr><tr><th>ID</th><td lang="en">${esc(c.id)}</td></tr>
-  <tr><th>Тексерілді · Checked</th><td>${c.issuedBy==='admin'?'TilBridge әкімшісі берді · issued by the TilBridge admin':'Сервер нәтижелерді тексерді · progress checked by the server'}</td></tr>${v?'':`<tr><th>Кері қайтарылды · Revoked</th><td>${esc((c.revokedAt||'').slice(0,10))}</td></tr>`}</table></div>`
+  <tr><th>Тексерілді · Checked</th><td>${c.issuedBy==='admin'?'TilBridge әкімшісі берді · issued by the TilBridge admin':'Нәтижелер автоматты түрде тексерілді · progress checked automatically'}</td></tr>${v?'':`<tr><th>Кері қайтарылды · Revoked</th><td>${esc((c.revokedAt||'').slice(0,10))}</td></tr>`}</table></div>`
   const u=location.href.split('#')[0].split('?')[0]+'?id='+encodeURIComponent(c.id);let qr='';try{const q=qrcode(0,'M');q.addData(u);q.make();qr=q.createSvgTag({cellSize:4,margin:0,scalable:true,alt:'QR'})}catch(e){}
   try{o.insertAdjacentHTML('beforeend',`<h2>Сертификат · Certificate</h2>${LGCERT.doc(c,u,qr)}`)}catch(e){}}
- catch(e){o.innerHTML=`<div class="status r"><b class="bad">${e.status===404?'Мұндай сертификат табылмады · No certificate with this ID':'Серверге қосылу мүмкін болмады · Could not reach the server'}</b></div>`}}
+ catch(e){o.innerHTML=`<div class="status r"><b class="bad">${e.status===404?'Мұндай сертификат табылмады · No certificate with this ID':'Байланыс болмады · Could not connect'}</b></div>`}}
 addEventListener('DOMContentLoaded',()=>{const q=new URLSearchParams(location.search).get('id');if(q){$('#id').value=q;check(q)}});
 $('#f').onsubmit=e=>{e.preventDefault();history.replaceState(null,'','?id='+encodeURIComponent($('#id').value.trim().toUpperCase()));check($('#id').value)};
 </script></body></html>
