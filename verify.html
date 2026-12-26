@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="kk"><head><title>Lingora · Сертификатты тексеру</title><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<html lang="kk"><head><title>TilBridge · Сертификатты тексеру</title><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
 <link rel="icon" href="icons/icon-192.png"><link rel="stylesheet" href="fonts/fonts.css"><script src="vendor/qrcode.js" defer></script><script src="cert.js" defer></script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1a22);--ink:light-dark(#11232c,#e6f0f3);--mute:light-dark(#53666f,#9db2bb);--line:light-dark(#dfe6e8,#24404c);--card:light-dark(#fff,#11252f);--sand:light-dark(#f6efe0,#16262e);--hi:light-dark(#0b5c8a,#8fcbee);--ok:light-dark(#0c6b45,#6fdcab);--okbg:light-dark(#e2f6ec,#0f3426);--bad:light-dark(#b0241d,#ff9d96);--badbg:light-dark(#fde8e6,#3a1714);--sun:#ffc531;--sea:#0b5c8a}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1424);--ink:light-dark(#14213d,#eceef4);--mute:light-dark(#566074,#a5aec2);--line:light-dark(#e2e4ea,#2a3552);--card:light-dark(#fff,#131c30);--sand:light-dark(#f5f1e6,#161e33);--hi:light-dark(#1c2f55,#c6b27a);--ok:light-dark(#0c6b45,#6fdcab);--okbg:light-dark(#e2f6ec,#0f3426);--bad:light-dark(#b0241d,#ff9d96);--badbg:light-dark(#fde8e6,#3a1714);--sun:#d4a72c;--sea:#1c2f55}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
 header{background:var(--sea);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:10px}header b{font:800 20px Nunito,sans-serif}header img{width:32px;height:32px;border-radius:8px}
 main{max-width:1100px;margin:0 auto;padding:24px 18px 60px}h1{font:800 32px/1.15 Nunito,sans-serif;margin:8px 0 6px}h2{font:800 22px Nunito,sans-serif;margin:26px 0 10px}h3{margin:0 0 8px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}.mute{color:var(--mute)}.small{font-size:14px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}input,select,textarea{font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}
 .btn{font:700 15px Inter,sans-serif;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 16px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
-.btn.pri{background:var(--sun);border-color:var(--sun);color:#10232b}.btn.sea{background:var(--sea);border-color:var(--sea);color:#fff}.btn:disabled{opacity:.6}
+.btn.pri{background:var(--sun);border-color:var(--sun);color:#14213d}.btn.sea{background:var(--sea);border-color:var(--sea);color:#fff}.btn:disabled{opacity:.6}
 .ok{color:var(--ok)}.bad{color:var(--bad)}.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;background:var(--sand)}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12.5px;color:var(--mute);font-weight:700}
 .scroll{overflow-x:auto}.big{font:800 34px/1.2 Nunito,sans-serif;color:var(--hi);letter-spacing:2px}
@@ -20,18 +20,18 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function api(p,o={}){const r=await fetch(API+p,{method:o.method||(o.body?'POST':'GET'),headers:{'Content-Type':'application/json',...(o.key?{Authorization:'Bearer '+o.key}:{})},body:o.body?JSON.stringify(o.body):undefined,cache:'no-store'});const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.error||'HTTP '+r.status);e.status=r.status;throw e}return j}
 const LV={Completed:'Аяқтады · Completed',Achievement:'Жақсы нәтиже · Achievement',Excellence:'Үздік нәтиже · Excellence'};</script>
-</head><body><header><img src="icons/icon-192.png" alt=""><b>Lingora</b></header><main>
+</head><body><header><img src="icons/icon-192.png" alt=""><b>TilBridge</b></header><main>
 <h1>Сертификатты тексеру <span class="mute" lang="en" style="font-size:20px">· Verify a certificate</span></h1>
-<p class="mute">Lingora сертификатының ID нөмірін енгіз немесе QR кодты сканерле. <span lang="en">Enter the certificate ID or scan its QR code.</span></p>
+<p class="mute">TilBridge сертификатының ID нөмірін енгіз немесе QR кодты сканерле. <span lang="en">Enter the certificate ID or scan its QR code.</span></p>
 <form class="row" id="f"><input id="id" placeholder="LG-A1-20270115-ABC234" aria-label="Certificate ID" lang="en" autocomplete="off" style="flex:1 1 280px;text-transform:uppercase"><button class="btn sea">Тексеру · Verify</button></form>
 <div id="out" aria-live="polite"></div>
-<p class="small mute" style="margin-top:30px">Сертификат Lingora қолданбасында оқығанын растайды. Ол ресми тіл сертификаты емес (CEFR, IELTS). <span lang="en">The certificate confirms study in the Lingora app. It is not an official language certificate.</span></p>
+<p class="small mute" style="margin-top:30px">Сертификат TilBridge қолданбасында оқығанын растайды. Ол ресми тіл сертификаты емес (CEFR, IELTS). <span lang="en">The certificate confirms study in the TilBridge app. It is not an official language certificate.</span></p>
 </main><script>
 async function check(id){const o=$('#out');id=id.trim().toUpperCase();if(!id)return;o.innerHTML='<p class="mute">…</p>';
  try{const c=await api('/c/'+encodeURIComponent(id));const v=c.status==='valid';
   o.innerHTML=`<div class="status ${v?'v':'r'}"><h2 style="margin-top:0" class="${v?'ok':'bad'}">${v?'✓ Жарамды · Valid':'✗ Кері қайтарылған · Revoked'}</h2><p style="font:italic 30px/1.2 Georgia,serif;margin:6px 0" lang="en">${esc(c.name)}</p>
   <table><tr><th>Курс · Course</th><td lang="en">English A1 · Lessons 1–${esc(c.lessons)}</td></tr><tr><th>Деңгей · Level</th><td>${esc(LV[c.level]||c.level)}</td></tr><tr><th>Жаттығулар · Exercises</th><td>${esc(c.avg)}%</td></tr><tr><th>Күні · Date</th><td>${esc(c.date)}</td></tr><tr><th>ID</th><td lang="en">${esc(c.id)}</td></tr>
-  <tr><th>Тексерілді · Checked</th><td>${c.issuedBy==='admin'?'Lingora әкімшісі берді · issued by the Lingora admin':'Сервер нәтижелерді тексерді · progress checked by the server'}</td></tr>${v?'':`<tr><th>Кері қайтарылды · Revoked</th><td>${esc((c.revokedAt||'').slice(0,10))}</td></tr>`}</table></div>`
+  <tr><th>Тексерілді · Checked</th><td>${c.issuedBy==='admin'?'TilBridge әкімшісі берді · issued by the TilBridge admin':'Сервер нәтижелерді тексерді · progress checked by the server'}</td></tr>${v?'':`<tr><th>Кері қайтарылды · Revoked</th><td>${esc((c.revokedAt||'').slice(0,10))}</td></tr>`}</table></div>`
   const u=location.href.split('#')[0].split('?')[0]+'?id='+encodeURIComponent(c.id);let qr='';try{const q=qrcode(0,'M');q.addData(u);q.make();qr=q.createSvgTag({cellSize:4,margin:0,scalable:true,alt:'QR'})}catch(e){}
   try{o.insertAdjacentHTML('beforeend',`<h2>Сертификат · Certificate</h2>${LGCERT.doc(c,u,qr)}`)}catch(e){}}
  catch(e){o.innerHTML=`<div class="status r"><b class="bad">${e.status===404?'Мұндай сертификат табылмады · No certificate with this ID':'Серверге қосылу мүмкін болмады · Could not reach the server'}</b></div>`}}
