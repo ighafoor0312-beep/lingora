@@ -20,7 +20,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function api(p,o={}){const r=await fetch(API+p,{method:o.method||(o.body?'POST':'GET'),headers:{'Content-Type':'application/json',...(o.key?{Authorization:'Bearer '+o.key}:{})},body:o.body?JSON.stringify(o.body):undefined,cache:'no-store'});const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.error||'HTTP '+r.status);e.status=r.status;throw e}return j}
 const LV={Completed:'Аяқтады · Completed',Achievement:'Жақсы нәтиже · Achievement',Excellence:'Үздік нәтиже · Excellence'};</script>
-</head><body><header><img src="icons/icon-192.png" alt=""><b>TilBridge · Мұғалім</b></header><main id="m"></main><script>
+</head><body><header><img src="img/logo-light.png" alt="" style="width:auto;height:26px"><b>TilBridge · Мұғалім</b></header><main id="m"></main><script>
 let KEY='';try{KEY=sessionStorage.getItem('lg-teacher')||localStorage.getItem('lg-teacher')||''}catch(e){}
 const PN={ex:'Жаттығулар',words:'Сөздер',lis:'Тыңдалым',rd:'Оқылым'},TG={be:'am / is / are',neg:'not',questions:'сұрақтар',articles:'a / an',pronouns:'he / she / it',possessive:'my / your',plurals:'көпше түр',demonstratives:'this / that',havegot:'have got',genitive:"'s"};
 const ago=t=>{if(!t)return '–';const d=Math.round((Date.now()-t)/864e5);return d<1?'бүгін':d===1?'кеше':d+' күн бұрын'};

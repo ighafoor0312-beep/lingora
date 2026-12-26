@@ -20,7 +20,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function api(p,o={}){const r=await fetch(API+p,{method:o.method||(o.body?'POST':'GET'),headers:{'Content-Type':'application/json',...(o.key?{Authorization:'Bearer '+o.key}:{})},body:o.body?JSON.stringify(o.body):undefined,cache:'no-store'});const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.error||'HTTP '+r.status);e.status=r.status;throw e}return j}
 const LV={Completed:'Аяқтады · Completed',Achievement:'Жақсы нәтиже · Achievement',Excellence:'Үздік нәтиже · Excellence'};</script>
-</head><body><header><img src="icons/icon-192.png" alt=""><b>TilBridge</b></header><main>
+</head><body><header><img src="img/logo-light.png" alt="" style="width:auto;height:26px"><b>TilBridge</b></header><main>
 <h1>Сертификатты тексеру <span class="mute" lang="en" style="font-size:20px">· Verify a certificate</span></h1>
 <p class="mute">TilBridge сертификатының ID нөмірін енгіз немесе QR кодты сканерле. <span lang="en">Enter the certificate ID or scan its QR code.</span></p>
 <form class="row" id="f"><input id="id" placeholder="LG-A1-20270115-ABC234" aria-label="Certificate ID" lang="en" autocomplete="off" style="flex:1 1 280px;text-transform:uppercase"><button class="btn sea">Тексеру · Verify</button></form>
