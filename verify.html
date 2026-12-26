@@ -2,18 +2,18 @@
 <html lang="kk"><head><title>TilBridge · Сертификатты тексеру</title><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
 <link rel="icon" href="icons/icon-192.png"><link rel="stylesheet" href="fonts/fonts.css"><script src="vendor/qrcode.js" defer></script><script src="cert.js" defer></script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f8fafc,#0d1424);--ink:light-dark(#1e293b,#eceef4);--mute:light-dark(#566074,#a5aec2);--line:light-dark(#e2e4ea,#2a3552);--card:light-dark(#fff,#131c30);--sand:light-dark(#f5f1e6,#161e33);--hi:light-dark(#1c2f55,#c6b27a);--ok:light-dark(#0c6b45,#6fdcab);--okbg:light-dark(#e2f6ec,#0f3426);--bad:light-dark(#b0241d,#ff9d96);--badbg:light-dark(#fde8e6,#3a1714);--sun:#d4a72c;--sea:#1c2f55}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
-header{background:var(--sea);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:10px}header b{font:800 20px Nunito,sans-serif}header img{width:32px;height:32px;border-radius:8px}
-main{max-width:1100px;margin:0 auto;padding:24px 18px 60px}h1{font:800 32px/1.15 Nunito,sans-serif;margin:8px 0 6px}h2{font:800 22px Nunito,sans-serif;margin:26px 0 10px}h3{margin:0 0 8px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}.mute{color:var(--mute)}.small{font-size:14px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}input,select,textarea{font:inherit;color:inherit;background:light-dark(#fff,#0d1424);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}
-.btn{font:700 15px Inter,sans-serif;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 16px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
-.btn.pri{background:var(--sun);border-color:var(--sun);color:#14213d}.btn.sea{background:var(--sea);border-color:var(--sea);color:#fff}.btn:disabled{opacity:.6}
+:root{color-scheme:light dark;--bg:light-dark(#f8fafc,#0a1020);--ink:light-dark(#1e293b,#e9edf5);--mute:light-dark(#55607a,#a4aec4);--line:light-dark(#e3e8f0,#28344f);--line2:light-dark(#cfd7e3,#34415f);--card:light-dark(#fff,#111a2d);--sand:light-dark(#f2f5f9,#18223a);--hi:light-dark(#1c2f55,#e8c25a);--ok:light-dark(#0c6b45,#6fdcab);--okbg:light-dark(#e2f6ec,#0f3426);--bad:light-dark(#b0241d,#ff9d96);--badbg:light-dark(#fde8e6,#3a1714);--sun:#d4a72c;--sea:#1c2f55;--acc:light-dark(#1c2f55,#d4a72c);--on-acc:light-dark(#fff,#14213d)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:5;background:light-dark(#f8fafcd9,#0a1020d9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);color:var(--ink);padding:12px max(18px,calc((100% - 1064px)/2));display:flex;align-items:center;gap:10px}header b{font:900 19px Nunito,sans-serif;letter-spacing:-.01em}header img{width:34px;height:34px;border-radius:10px}
+main{max-width:1100px;margin:0 auto;padding:28px 18px 60px}h1{font:900 34px/1.15 Nunito,sans-serif;margin:8px 0 6px;letter-spacing:-.01em}h2{font:900 22px Nunito,sans-serif;margin:28px 0 10px}h3{margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0;box-shadow:light-dark(0 6px 20px -8px #0f1b3328,0 6px 20px -8px #000a)}.mute{color:var(--mute)}.small{font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}input,select,textarea{font:inherit;color:inherit;background:light-dark(#fff,#0a1020);border:1.5px solid var(--line2);border-radius:14px;padding:10px 13px;min-height:46px}input:focus,select:focus,textarea:focus{outline:none;border-color:var(--hi);box-shadow:0 0 0 4px light-dark(#1c2f5520,#e8c25a26)}
+.btn{font:700 15px Inter,sans-serif;border:1.5px solid var(--line2);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 18px;min-height:46px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.pri{background:var(--sun);border-color:var(--sun);color:#14213d}.btn.sea{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}.btn:disabled{opacity:.6}
 .ok{color:var(--ok)}.bad{color:var(--bad)}.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;background:var(--sand)}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12.5px;color:var(--mute);font-weight:700}
-.scroll{overflow-x:auto}.big{font:800 34px/1.2 Nunito,sans-serif;color:var(--hi);letter-spacing:2px}
-.status{border-radius:18px;padding:22px;margin:16px 0}.status.v{background:var(--okbg)}.status.r{background:var(--badbg)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12.5px;color:var(--mute);font-weight:700}
+.scroll{overflow-x:auto}.big{font:900 34px/1.2 Nunito,sans-serif;color:var(--hi);letter-spacing:2px}
+.status{border-radius:20px;padding:22px;margin:16px 0}.status.v{background:var(--okbg)}.status.r{background:var(--badbg)}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 </style>
 <script>const API=(()=>{try{return localStorage.getItem('lingora-api')||''}catch(e){return ''}})()||'https://lingora.ighafoor0312.workers.dev';
